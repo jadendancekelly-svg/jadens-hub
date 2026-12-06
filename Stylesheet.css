@@ -1645,10 +1645,15 @@ select:focus-visible, [tabindex]:focus-visible {
 }
 
 
-/* Desktop homepage: keep the fixed artwork below the sticky banner. */
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+/* Desktop homepage: frame the artwork below the measured sticky header. */
+@media (min-width: 901px) {
   #home.hero::before {
-    top: 128px;
-    background-position: 55% top;
+    position: fixed;
+    inset: var(--home-header-height, 129px) 0 0;
+    background-position: center top;
+    background-size: 100% 100%;
   }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  #home.hero::before { position: absolute; inset: 0; }
 }

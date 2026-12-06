@@ -138,5 +138,14 @@
     <p>&copy; 2026 Jaden's Hub</p>
   </footer>
   <script src="mobile-menu.js" defer></script>
+<script>
+  (() => {
+    const header = document.querySelector('.site-header');
+    const update = () => document.documentElement.style.setProperty('--home-header-height', `${header.getBoundingClientRect().height}px`);
+    update();
+    new ResizeObserver(update).observe(header);
+    window.addEventListener('resize', update);
+  })();
+</script>
 </body>
 </html>
