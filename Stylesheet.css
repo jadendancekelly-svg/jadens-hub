@@ -1619,9 +1619,8 @@ select:focus-visible, [tabindex]:focus-visible {
 /* Homepage only: stationary city backdrop while content scrolls. */
 #home.hero { background-attachment: fixed; }
 
-/* Mobile Safari does not reliably support fixed background attachment.
-   Use a viewport-fixed layer clipped to the homepage hero instead. */
-@media (max-width: 900px) {
+/* Use the same viewport-fixed layer on desktop and mobile. */
+@media (min-width: 0px) {
   #home.hero {
     background-image: none;
     background-color: #dff6ff;
