@@ -1658,15 +1658,15 @@ select:focus-visible, [tabindex]:focus-visible {
   #home.hero::before { position: absolute; inset: 0; }
 }
 
-/* Mobile: native fixed layer, no scroll-driven JavaScript. */
-@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
-  #home.hero::before {
-    position: fixed;
-    inset: var(--home-header-height, 100px) 0 auto 0;
-    height: calc(100vh - var(--home-header-height, 100px));
-    height: calc(100lvh - var(--home-header-height, 100px));
-    background-position: 70% top;
+/* Mobile homepage: use the simulation page's native scrolling background. */
+@media (max-width: 900px) {
+  #home.hero {
+    clip-path: none;
+    background-image: linear-gradient(rgba(230,249,255,.38), rgba(255,255,255,.30)), url("homepage-background.png");
     background-size: cover;
-    transform: translateZ(0);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
   }
+  #home.hero::before { content: none; }
 }
