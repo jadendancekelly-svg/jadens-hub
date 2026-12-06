@@ -1614,3 +1614,33 @@ select:focus-visible, [tabindex]:focus-visible {
 
 .gallery-collection .visual-gallery-card.logo .gallery-image-link { position:relative; }
 .gallery-collection .visual-gallery-card.logo img { position:absolute; inset:12px; width:calc(100% - 24px); height:calc(100% - 24px); }
+
+
+/* Homepage only: stationary city backdrop while content scrolls. */
+#home.hero { background-attachment: fixed; }
+
+/* Mobile Safari does not reliably support fixed background attachment.
+   Use a viewport-fixed layer clipped to the homepage hero instead. */
+@media (max-width: 900px) {
+  #home.hero {
+    background-image: none;
+    background-color: #dff6ff;
+    isolation: isolate;
+    clip-path: inset(0);
+  }
+  #home.hero::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(230,249,255,.38), rgba(255,255,255,.30)), url("homepage-background.png");
+    background-size: cover;
+    background-position: 55% center;
+    background-repeat: no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home.hero { background-attachment: scroll; }
+  #home.hero::before { position: absolute; }
+}
