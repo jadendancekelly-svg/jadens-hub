@@ -1643,3 +1643,12 @@ select:focus-visible, [tabindex]:focus-visible {
   #home.hero { background-attachment: scroll; }
   #home.hero::before { position: absolute; }
 }
+
+
+/* Desktop homepage: keep the fixed artwork below the sticky banner. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  #home.hero::before {
+    top: 128px;
+    background-position: 55% top;
+  }
+}
