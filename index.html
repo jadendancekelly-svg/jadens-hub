@@ -147,5 +147,33 @@
     window.addEventListener('resize', update);
   })();
 </script>
+<script>
+(() => {
+  const hero = document.querySelector('#home.hero');
+  const header = document.querySelector('.site-header');
+  const mobile = matchMedia('(max-width: 900px) and (prefers-reduced-motion: no-preference)');
+  let pending = false;
+  function update() {
+    pending = false;
+    if (!mobile.matches) return;
+    const rect = hero.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const height = Math.max(1, bottom - headerBottom);
+    const top = Math.max(0, Math.min(headerBottom - rect.top, rect.height - height));
+    hero.style.setProperty('--mobile-bg-height', height + 'px');
+    hero.style.setProperty('--mobile-bg-top', top + 'px');
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.visualViewport?.addEventListener('resize', schedule);
+  window.visualViewport?.addEventListener('scroll', schedule);
+  new ResizeObserver(schedule).observe(header);
+  new ResizeObserver(schedule).observe(hero);
+  update();
+})();
+</script>
 </body>
 </html>

@@ -1658,11 +1658,14 @@ select:focus-visible, [tabindex]:focus-visible {
   #home.hero::before { position: absolute; inset: 0; }
 }
 
-/* Mobile homepage: use the same measured header offset as desktop. */
+/* Mobile Safari: position the backdrop inside the hero, not the viewport. */
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
   #home.hero::before {
-    inset: var(--home-header-height, 100px) 0 0;
-    background-position: 55% top;
+    position: absolute;
+    inset: auto 0 auto 0;
+    top: var(--mobile-bg-top, 0px);
+    height: var(--mobile-bg-height, calc(100vh - 100px));
+    background-position: 70% top;
     background-size: cover;
   }
 }
