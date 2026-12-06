@@ -1600,3 +1600,17 @@ select:focus-visible, [tabindex]:focus-visible {
 @media(max-width:900px){.gallery-collection .visual-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.gallery-collection .visual-gallery-grid{grid-template-columns:1fr}.gallery-collection{margin-top:1.5rem}}
 @media(prefers-reduced-motion:reduce){.gallery-collection .visual-gallery-card,.gallery-collection .visual-gallery-card img{transition:none;transform:none!important}}
+
+/* Gallery viewer and uncropped logo thumbnails */
+.gallery-collection .visual-gallery-card.logo .gallery-image-link { aspect-ratio:16/10; display:grid; place-items:center; padding:12px; background:linear-gradient(135deg,#dff6ff,#e8ffe2); }
+.gallery-collection .visual-gallery-card.logo img { width:100%; height:100%; min-height:0; min-width:0; aspect-ratio:auto; object-fit:contain; background:none; }
+.gallery-collection .visual-gallery-card.logo .gallery-image-link:hover img { transform:none; }
+#gallery-viewer { position:fixed; inset:0; margin:auto; width:min(94vw,1200px); max-width:94vw; max-height:94dvh; padding:3.5rem 1rem 1rem; border:1px solid #b4f5ed; border-radius:22px; background:#102e3b; color:white; box-shadow:0 0 35px #00ffcc55; overflow:auto; text-align:center; }
+#gallery-viewer::backdrop { background:rgba(4,23,34,.85); backdrop-filter:blur(5px); }
+#gallery-viewer-image { display:block; width:auto; height:auto; max-width:100%; max-height:calc(94dvh - 7rem); object-fit:contain; margin:auto; }
+#gallery-viewer-caption { margin:.6rem 0 0; color:white; }
+#gallery-viewer .gallery-close { position:absolute; top:.5rem; right:.65rem; width:44px; height:44px; border:1px solid white; border-radius:50%; background:#e4fff9; color:#123846; font:700 30px/1 Arial,sans-serif; cursor:pointer; }
+#gallery-viewer .gallery-close:focus-visible { outline:3px solid #00ffcc; outline-offset:3px; }
+
+.gallery-collection .visual-gallery-card.logo .gallery-image-link { position:relative; }
+.gallery-collection .visual-gallery-card.logo img { position:absolute; inset:12px; width:calc(100% - 24px); height:calc(100% - 24px); }
